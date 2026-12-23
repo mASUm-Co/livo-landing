@@ -110,6 +110,7 @@ const config: Config = {
             {label: 'Support', to: '/support'},
             {label: 'Privacy Policy', to: '/privacy-policy'},
             {label: 'Terms', to: '/terms'},
+            {label: 'Service status', href: 'https://status.livoplayer.com'},
           ],
         },
         {
