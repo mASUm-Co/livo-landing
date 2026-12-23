@@ -34,8 +34,11 @@ Set up on 2026-12-24. The account belongs to mASUm and is on the free plan.
 
 The keyword condition must be **"Keyword not exists"**. The opposite one reports a healthy site as down.
 
-The free plan has no Telegram alarm and no SSL or domain expiry warning; those warnings are still open
-in #14. Never write the account's keys or webhook addresses in this repository.
+The free plan has no Telegram alarm and no SSL or domain expiry warning; the hourly check in
+mASUm-Co/Livo-API-v2 gives those (`docs/MONITORING.md` there). Never write the account's keys or webhook addresses in this repository.
+
+The public status page is `https://stats.uptimerobot.com/u3ZRwcsvy0`, linked in the footer as "Service
+status". The free plan does not allow our own address (`status.livoplayer.com`).
 
 To test the alarm without touching the site, set a wrong keyword on one monitor, wait for the push,
 then set it back.
