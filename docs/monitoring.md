@@ -19,19 +19,29 @@ our site answered, not an error page of the proxy or the host.
   (`docusaurus/scripts/check-monitor-marker.mjs`).
 - If it ever has to change, change the monitors right after the deploy.
 
-## Monitors to create
+## Monitors
 
-In the uptime service (account owner: mASUm). They only work after the fixed text is deployed.
+Set up on 2026-12-23/24. Both accounts belong to mASUm and are on the free plan.
+
+**UptimeRobot** (every 5 minutes, alarm by mobile push):
 
 | Monitor | Address | Alarm when |
 |---|---|---|
-| Site | `https://www.livoplayer.com` | not HTTP 200, or `livo-landing-online` is missing |
-| Site without www | `https://livoplayer.com` | not HTTP 200 after redirects, or `livo-landing-online` is missing |
-| SSL certificate | both addresses | less than 14 days left |
-| Domain | `livoplayer.com` | less than 14 days left |
+| Keyword | `https://www.livoplayer.com` | `livo-landing-online` is missing or the site is down |
+| Keyword | `https://livoplayer.com` | `livo-landing-online` is missing or the site is down |
+| Keyword | `https://api.livoplayer.com/v1/health` | `"ok"` is missing or the API is down |
+| HTTP | `https://qr.livoplayer.com/health` | not HTTP 200 |
 
-Alarm after two failed checks in a row, by mobile push and Telegram. Never write the account's keys
-or webhook addresses in this repository.
+The keyword condition must be **"Keyword not exists"**. The opposite one reports a healthy site as down.
 
-The API and QR service monitors are listed in mASUm-Co/Livo#722; the hourly API check is described in
+**Better Stack** (alarm by e-mail; push is paid there): the heartbeat of the hourly API check. It is
+also the place for the SSL and domain expiry warnings (14 days), which UptimeRobot's free plan lacks.
+
+Telegram is not in the free plan of UptimeRobot, so it is not used. Never write the accounts' keys, the
+heartbeat address or webhook addresses in this repository.
+
+To test the alarm without touching the site, set a wrong keyword on one monitor, wait for the push,
+then set it back.
+
+The whole plan is in mASUm-Co/Livo#722; the hourly API check is described in
 `docs/MONITORING.md` of mASUm-Co/Livo-API-v2.
