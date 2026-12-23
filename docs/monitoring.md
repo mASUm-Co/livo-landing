@@ -21,7 +21,7 @@ our site answered, not an error page of the proxy or the host.
 
 ## Monitors
 
-Set up on 2026-12-23/24. Both accounts belong to mASUm and are on the free plan.
+Set up on 2026-12-24. The account belongs to mASUm and is on the free plan.
 
 **UptimeRobot** (every 5 minutes, alarm by mobile push):
 
@@ -34,11 +34,8 @@ Set up on 2026-12-23/24. Both accounts belong to mASUm and are on the free plan.
 
 The keyword condition must be **"Keyword not exists"**. The opposite one reports a healthy site as down.
 
-**Better Stack** (alarm by e-mail; push is paid there): the heartbeat of the hourly API check. It is
-also the place for the SSL and domain expiry warnings (14 days), which UptimeRobot's free plan lacks.
-
-Telegram is not in the free plan of UptimeRobot, so it is not used. Never write the accounts' keys, the
-heartbeat address or webhook addresses in this repository.
+The free plan has no Telegram alarm and no SSL or domain expiry warning; those warnings are still open
+in #14. Never write the account's keys or webhook addresses in this repository.
 
 To test the alarm without touching the site, set a wrong keyword on one monitor, wait for the push,
 then set it back.
