@@ -39,6 +39,10 @@
     "message": "Kullanım Şartları",
     "description": "The label of footer link with label=Terms linking to /terms"
   },
+  "link.item.label.Service status": {
+    "message": "Servis durumu",
+    "description": "The label of footer link with label=Service status linking to the public status page"
+  },
   "link.item.label.App Store": {
     "message": "App Store",
     "description": "The label of footer link with label=App Store linking to the store"
