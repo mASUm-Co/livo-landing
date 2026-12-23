@@ -60,3 +60,4 @@ Ports:
 
 - Livo is informational only and does not provide IPTV streams, channels or subscriptions.
 - Keep store-facing pages (`support`, `privacy`, `terms`, `app-ads.txt`) stable during migration.
+- The uptime monitors look for a fixed text in every page; keep it: [docs/monitoring.md](docs/monitoring.md).
