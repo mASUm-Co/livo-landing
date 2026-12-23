@@ -59,8 +59,13 @@ const config: Config = {
       } satisfies Preset.Options,
     ],
   ],
-  // iOS Safari Smart App Banner (#12).
   headTags: [
+    // Fixed text the uptime monitors look for (#14). Never change it: docs/monitoring.md.
+    {
+      tagName: 'meta',
+      attributes: {name: 'livo-monitor', content: 'livo-landing-online'},
+    },
+    // iOS Safari Smart App Banner (#12).
     {
       tagName: 'meta',
       attributes: {name: 'apple-itunes-app', content: 'app-id=6755977918'},
